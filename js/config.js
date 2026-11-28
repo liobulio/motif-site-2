@@ -15,7 +15,7 @@ window.MOTIF = {
   // Formspree: create a form at formspree.io and paste its endpoint here,
   // e.g. 'https://formspree.io/f/abcdwxyz'. Signups then show up in the Formspree dashboard.
   // Left empty, the form shows a "not connected" message instead of pretending to work.
-  waitlistEndpoint: '',
+  waitlistEndpoint: 'https://formspree.io/f/mwlojroe',
 
   // Shopify is only the backend: products, inventory, checkout, orders.
   // Storefront token: Shopify admin → Sales channels → Headless → Storefront API → public access token.
