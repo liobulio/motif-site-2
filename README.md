@@ -64,17 +64,17 @@ Never put an Admin API token in `js/config.js`: everything in these folders is p
 ## Scroll story (home page)
 
 The pinned section at the top of the home page is driven entirely by scroll
-position: nothing plays on its own. `js/story.js` moves a "camera" over the caramel
+position: nothing plays on its own. `js/story.js` moves a "camera" over the black
 3/4 product image:
 
-    0.00–0.14  01 whole pair, caramel 3/4
+    0.00–0.14  01 whole pair, black 3/4
     0.14–0.38  zoom into the temple inlay, levelled
     0.40–0.58  02 light sweeps across the weave
     0.62–0.78  pull back out
     0.78–1.00  03 weight counts up to 20 g
 
 Chapter text uses `data-in` / `data-out` on each `.chap` element with the same 0–1 scale.
-If you replace the product image, regenerate `assets/story/caramel-34.webp` (the image
+If you replace the product image, regenerate `assets/story/black-34.webp` (the image
 multiplied by the page colour #EFEFEC) and update the `full`, `inlay`, `len` and `angle` values in `LAYERS` (fractions of the image), or the zoom will land in the wrong place.
 With "reduce motion" turned on in the OS, the zoom and sweep are skipped; the text
 chapters still change as you scroll.

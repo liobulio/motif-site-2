@@ -186,3 +186,4 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   .hero { padding-top: 28px; padding-bottom: 40px; }
   .btn--light { flex: 1 1 100%; }
 }
+[hidden] { display: none !important; }

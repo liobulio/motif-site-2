@@ -53,7 +53,8 @@
 
   // ---- Product page state (used by the waitlist form too) ----
   var pdp = document.querySelector('[data-pdp]');
-  var state = { colour: 'caramel', view: 0 };
+  var ids = (cfg.active || Object.keys(cfg.colours)).filter(function (id) { return cfg.colours[id]; });
+  var state = { colour: ids[0], view: 0 };
 
   // ---- Waitlist form ----
   var form = document.querySelector('[data-waitlist]');
@@ -103,7 +104,7 @@
 
   // ---- Product page ----
   var asked = new URLSearchParams(location.search).get('colour');
-  if (cfg.colours[asked]) state.colour = asked;
+  if (ids.indexOf(asked) > -1) state.colour = asked;
 
   var el = function (k) { return pdp.querySelector('[data-' + k + ']'); };
   var mainImg = el('main-img'), thumbs = el('thumbs'), pills = el('pills');
@@ -146,7 +147,8 @@
     });
 
     pills.textContent = '';
-    Object.keys(cfg.colours).forEach(function (id) {
+    pdp.querySelector('.pick').hidden = ids.length < 2;
+    ids.forEach(function (id) {
       var b = button('pill', id === state.colour, function () {
         state.colour = id; state.view = 0;
         history.replaceState(null, '', '?colour=' + id);

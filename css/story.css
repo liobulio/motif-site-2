@@ -85,7 +85,14 @@ html.lenis { scroll-behavior: auto; }
 .say__text .w.is-on { color: var(--ink); }
 .say + .wrap .cols { padding-bottom: 96px; }
 
-/* Shop cards: second view on hover, tilt toward the pointer */
+/* Shop: one frame, image left, details right */
+.solo { display: flex; flex-wrap: wrap; align-items: center; gap: 32px 64px; }
+.solo__shot { display: block; flex: 1 1 520px; min-width: 0; height: clamp(360px, 46vw, 620px); }
+.solo__info { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.solo__name { font-size: clamp(30px, 3.2vw, 46px); line-height: 1; }
+.solo__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 6px; }
+
+/* Shop image: second view on hover, tilt toward the pointer */
 .card__shot { position: relative; transition: transform .3s ease-out; }
 .card__shot img { position: absolute; inset: 0; transition: opacity .35s ease; }
 .card__shot .card__alt { opacity: 0; }

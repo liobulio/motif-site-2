@@ -7,6 +7,10 @@ window.MOTIF = {
 
   price: { en: '$89 CAD', fr: '89 $ CAD' },
 
+  // Colours shown on the site, in order. The first one is the default.
+  // Caramel is kept below so it can come back by adding it here.
+  active: ['black'],
+
   // Where the waitlist form POSTs { email, colour, lang, source } as JSON.
   // Use /api/waitlist (see api/waitlist.js) or any form service URL.
   // Left empty, the form shows a "not connected" message instead of pretending to work.

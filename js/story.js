@@ -27,9 +27,9 @@
   // inlay = centre of the carbon strip, len = strip length as a fraction of image width,
   // angle = strip slope in degrees (the camera levels it while zooming in).
   var LAYERS = {
-    c34: { src: 'assets/story/caramel-34.webp', full: [0.500, 0.490], inlay: [0.739, 0.476], len: 0.19, angle: -11.5 }
+    hero: { src: 'assets/story/black-34.webp', full: [0.505, 0.475], inlay: [0.735, 0.466], len: 0.19, angle: -11 }
   };
-  var ORDER = ['c34'];
+  var ORDER = ['hero'];
 
   if (story) {
     var stage = story.querySelector('.story__stage');
@@ -91,7 +91,7 @@
       var cy = (mobile ? lerp(0.56, 0.34, h) : lerp(0.62, 0.5, h)) * vh + pointer.y * 8;
       var inlayPx = mobile ? 0.78 * vw : Math.min(0.42 * vw, 620);
 
-      var L = LAYERS.c34;
+      var L = LAYERS.hero;
       var zIn = inlayPx / (L.len * W);
       var f = [lerp(L.full[0], L.inlay[0], k), lerp(L.full[1], L.inlay[1], k)];
       place(L, f, lerp(1, zIn, k) * outro, -L.angle * k + pointer.x * 1, cx, cy);
