@@ -66,6 +66,9 @@
       var input = form.querySelector('input[type="email"]');
       var email = input.value.trim();
       if (!input.checkValidity() || !email) { say(TEXT.badEmail, 'error'); input.focus(); return; }
+      // Bots fill in the hidden _gotcha field; pretend it worked and drop it.
+      var trap = form.querySelector('[name="_gotcha"]');
+      if (trap && trap.value) { form.reset(); say(TEXT.added); return; }
       if (!cfg.waitlistEndpoint) { say(TEXT.notConnected, 'error'); return; }
       var btn = form.querySelector('button');
       btn.disabled = true;
@@ -73,7 +76,7 @@
       fetch(cfg.waitlistEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ email: email, colour: pdp ? state.colour : null, lang: lang, source: location.pathname })
+        body: JSON.stringify({ email: email, colour: pdp ? state.colour : null, lang: lang, source: location.pathname, _gotcha: '' })
       }).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         form.reset();

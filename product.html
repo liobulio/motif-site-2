@@ -86,11 +86,13 @@
         <p>One email when they're ready to ship. Nothing else.</p>
       </div>
       <form data-waitlist novalidate>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label for="wl-email">Email address</label>
         <div class="field">
           <input id="wl-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
           <button class="btn btn--light" type="submit">Join</button>
         </div>
+        <p class="form-consent">By joining, you agree to get emails from MOTIF about the launch. Unsubscribe anytime.</p>
         <p class="form-msg" role="status" aria-live="polite"></p>
       </form>
     </div>

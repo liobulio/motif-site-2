@@ -105,11 +105,13 @@
         <p>Un seul courriel quand elles seront prêtes à partir. Rien d’autre. Lancement à Montréal, [MOIS DE LANCEMENT].</p>
       </div>
       <form data-waitlist novalidate>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label for="wl-email">Adresse courriel</label>
         <div class="field">
           <input id="wl-email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.com" required>
           <button class="btn btn--light" type="submit">M’inscrire</button>
         </div>
+        <p class="form-consent">En vous inscrivant, vous acceptez de recevoir des courriels de MOTIF au sujet du lancement. Désabonnement en tout temps.</p>
         <p class="form-msg" role="status" aria-live="polite"></p>
       </form>
     </div>

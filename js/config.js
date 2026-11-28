@@ -12,7 +12,8 @@ window.MOTIF = {
   active: ['black'],
 
   // Where the waitlist form POSTs { email, colour, lang, source } as JSON.
-  // Use /api/waitlist (see api/waitlist.js) or any form service URL.
+  // Formspree: create a form at formspree.io and paste its endpoint here,
+  // e.g. 'https://formspree.io/f/abcdwxyz'. Signups then show up in the Formspree dashboard.
   // Left empty, the form shows a "not connected" message instead of pretending to work.
   waitlistEndpoint: '',
 

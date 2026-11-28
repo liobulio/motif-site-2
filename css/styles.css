@@ -187,3 +187,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   .btn--light { flex: 1 1 100%; }
 }
 [hidden] { display: none !important; }
+
+/* Waitlist: consent line and spam trap */
+.form-consent { font-size: 13px; line-height: 1.5; color: #8A8A85; }
+.hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
