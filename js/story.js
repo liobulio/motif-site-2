@@ -27,7 +27,8 @@
   // inlay = centre of the carbon strip, len = strip length as a fraction of image width,
   // angle = strip slope in degrees (the camera levels it while zooming in).
   var LAYERS = {
-    hero: { src: 'assets/story/black-34.webp', full: [0.505, 0.475], inlay: [0.735, 0.466], len: 0.19, angle: -11 }
+    hero: { src: 'assets/story/black-34.webp', full: [0.505, 0.475], inlay: [0.735, 0.466], len: 0.19, angle: -11,
+            temple: [0.735, 0.4696], thick: 0.0345 } // temple centre and thickness (fraction of image height) at the inlay
   };
   var ORDER = ['hero'];
 
@@ -101,9 +102,14 @@
       var showSheen = reduce ? 0 : fade(p, 0.40, 0.58, 0.02);
       sheen.style.opacity = showSheen;
       if (showSheen > 0) {
-        var a = project(L, L.inlay);
-        var span = inlayPx * 0.7;
-        sheen.style.transform = 'translate3d(' + (a[0] + lerp(-span, span, clamp((p - 0.40) / 0.18))) + 'px,' + a[1] + 'px,0) rotate(18deg)';
+        // A short slanted band exactly as tall as the temple, sliding along it.
+        var a = project(L, L.temple);
+        var bandH = L.thick * NH * L.cur.s;
+        var bandW = Math.max(28, bandH * 0.7);
+        var span = inlayPx * 0.6;
+        sheen.style.width = bandW.toFixed(1) + 'px';
+        sheen.style.height = bandH.toFixed(1) + 'px';
+        sheen.style.transform = 'translate3d(' + (a[0] + lerp(-span, span, clamp((p - 0.40) / 0.18)) - bandW / 2).toFixed(1) + 'px,' + (a[1] - bandH / 2).toFixed(1) + 'px,0) skewX(-20deg)';
       }
 
       if (count) count.textContent = Math.round(20 * smooth(0.80, 0.92, p));
