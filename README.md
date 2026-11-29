@@ -74,9 +74,11 @@ position: nothing plays on its own. `js/story.js` moves a "camera" over the blac
     0.78–1.00  03 weight counts up to 20 g
 
 Chapter text uses `data-in` / `data-out` on each `.chap` element with the same 0–1 scale.
-If you replace the product image, regenerate `assets/story/black-34.webp` and its outline
-mask `assets/story/black-34-mask.png` (the light sweep is clipped to it), (the image
-multiplied by the page colour #EFEFEC) and update the `full`, `inlay`, `len`, `angle` and `path` values in `LAYERS` (fractions of the image), or the zoom will land in the wrong place.
+If you replace the product image:
+1. Regenerate `assets/story/black-34.webp` (the image multiplied by the page colour #EFEFEC).
+2. Regenerate the outline mask `assets/story/black-34-mask.png`; the light sweep is clipped to it.
+3. Update the `full`, `inlay`, `len`, `angle` and `path` values in `LAYERS` (fractions of the image),
+   or the zoom and the light will land in the wrong place.
 With "reduce motion" turned on in the OS, the zoom and sweep are skipped; the text
 chapters still change as you scroll.
 
