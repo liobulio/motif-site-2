@@ -9,6 +9,11 @@
   function clamp(x, a, b) { return Math.min(b === undefined ? 1 : b, Math.max(a === undefined ? 0 : a, x)); }
   function lerp(a, b, t) { return a + (b - a) * t; }
   function smooth(a, b, x) { var t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }
+  function along(pts, t) {
+    var seg = Math.min(pts.length - 2, Math.floor(t * (pts.length - 1)));
+    var u = t * (pts.length - 1) - seg;
+    return [lerp(pts[seg][0], pts[seg + 1][0], u), lerp(pts[seg][1], pts[seg + 1][1], u)];
+  }
   function fade(p, a, b, e) { e = e || 0.04; return Math.min(smooth(a - e, a, p), 1 - smooth(b, b + e, p)); }
 
   // ---------- Smooth scrolling (Lenis) ----------
@@ -28,7 +33,9 @@
   // angle = strip slope in degrees (the camera levels it while zooming in).
   var LAYERS = {
     hero: { src: 'assets/story/black-34.webp', full: [0.505, 0.475], inlay: [0.735, 0.466], len: 0.19, angle: -11,
-            temple: [0.735, 0.4696], thick: 0.0345 } // temple centre and thickness (fraction of image height) at the inlay
+            mask: 'assets/story/black-34-mask.png',
+            // Centre line of the temple along the inlay [x, y] (fractions of the image); the light follows it.
+            path: [[0.62, 0.4900], [0.66, 0.4852], [0.70, 0.4776], [0.735, 0.4696], [0.77, 0.4611], [0.80, 0.4534], [0.84, 0.4440]] }
   };
   var ORDER = ['hero'];
 
@@ -39,6 +46,9 @@
     var bar = story.querySelector('.story__bar');
     var count = story.querySelector('[data-count]');
     var chaps = [].slice.call(story.querySelectorAll('.chap'));
+    var band = document.createElement('div');
+    band.className = 'story__band';
+    sheen.appendChild(band);
 
     ORDER.forEach(function (id) {
       var slot = document.createElement('div');
@@ -67,7 +77,8 @@
 
     function place(L, f, z, rot, cx, cy) {
       var s = W * z / NW;
-      L.img.style.transform = 'translate3d(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px,0) rotate(' + rot.toFixed(3) + 'deg) scale(' + s.toFixed(5) + ') translate3d(' + (-f[0] * NW).toFixed(2) + 'px,' + (-f[1] * NH).toFixed(2) + 'px,0)';
+      L.tf = 'translate3d(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px,0) rotate(' + rot.toFixed(3) + 'deg) scale(' + s.toFixed(5) + ') translate3d(' + (-f[0] * NW).toFixed(2) + 'px,' + (-f[1] * NH).toFixed(2) + 'px,0)';
+      L.img.style.transform = L.tf;
       L.cur = { f: f, s: s, rot: rot, cx: cx, cy: cy };
     }
     function project(L, pt) {
@@ -102,14 +113,15 @@
       var showSheen = reduce ? 0 : fade(p, 0.40, 0.58, 0.02);
       sheen.style.opacity = showSheen;
       if (showSheen > 0) {
-        // A short slanted band exactly as tall as the temple, sliding along it.
-        var a = project(L, L.temple);
-        var bandH = L.thick * NH * L.cur.s;
-        var bandW = Math.max(28, bandH * 0.7);
-        var span = inlayPx * 0.6;
-        sheen.style.width = bandW.toFixed(1) + 'px';
-        sheen.style.height = bandH.toFixed(1) + 'px';
-        sheen.style.transform = 'translate3d(' + (a[0] + lerp(-span, span, clamp((p - 0.40) / 0.18)) - bandW / 2).toFixed(1) + 'px,' + (a[1] - bandH / 2).toFixed(1) + 'px,0) skewX(-20deg)';
+        // The light layer copies the image's transform; the band slides along the temple's centre line.
+        if (!sheen.dataset.masked) {
+          var url = 'url(' + root + L.mask + ')';
+          sheen.style.webkitMaskImage = url; sheen.style.maskImage = url;
+          sheen.dataset.masked = '1';
+        }
+        sheen.style.transform = L.tf;
+        var pt = along(L.path, clamp((p - 0.40) / 0.18));
+        band.style.transform = 'translate3d(' + (pt[0] * NW - 45).toFixed(1) + 'px,' + (pt[1] * NH - 120).toFixed(1) + 'px,0) skewX(-20deg)';
       }
 
       if (count) count.textContent = Math.round(20 * smooth(0.80, 0.92, p));
